@@ -6,21 +6,16 @@
 <title>Sairohith Jillepalli — Software Engineer</title>
 <meta name="description" content="Software Engineer. Java backend, data engineering, applied AI. Currently shipping at Marriott International." />
 
-<!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-<!-- Three.js -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
 <style>
   :root {
-    /* Apple-tier monochrome palette */
-    --bg: #000000;
-    --bg-soft: #0a0a0a;
-    --bg-elevated: #131316;
-    --bg-card: #18181b;
+    --bg: #050507;
+    --bg-soft: #0a0a0d;
+    --bg-elevated: #111114;
+    --bg-card: #161619;
     --text: #f5f5f7;
     --text-dim: #a1a1a6;
     --text-faint: #6e6e73;
@@ -29,16 +24,16 @@
     --border: rgba(255, 255, 255, 0.08);
     --border-bright: rgba(255, 255, 255, 0.16);
 
-    --accent: #2997ff;          /* Apple system blue */
+    --accent: #3b82f6;
+    --accent-violet: #8b5cf6;
     --accent-cyan: #06b6d4;
-    --accent-warm: #ffd60a;
 
     --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
 
-    --ease: cubic-bezier(0.16, 1, 0.3, 1);          /* premium ease-out */
-    --ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);  /* in-out */
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-smooth: cubic-bezier(0.65, 0, 0.35, 1);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -59,6 +54,7 @@
     overflow-x: hidden;
     position: relative;
     letter-spacing: -0.011em;
+    min-height: 100vh;
   }
 
   ::selection {
@@ -66,43 +62,105 @@
     color: var(--bg);
   }
 
+  /* ───────── Glossy gradient background ───────── */
+  .gradient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.55;
+    will-change: transform;
+    mix-blend-mode: screen;
+  }
+
+  .orb-1 {
+    width: 780px; height: 780px;
+    top: -240px; left: -180px;
+    background: radial-gradient(circle, #2563eb 0%, transparent 65%);
+    animation: drift1 22s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 680px; height: 680px;
+    top: -120px; right: -160px;
+    background: radial-gradient(circle, #7c3aed 0%, transparent 65%);
+    animation: drift2 26s ease-in-out infinite;
+  }
+  .orb-3 {
+    width: 720px; height: 720px;
+    bottom: -260px; left: 30%;
+    background: radial-gradient(circle, #06b6d4 0%, transparent 65%);
+    animation: drift3 28s ease-in-out infinite;
+    opacity: 0.4;
+  }
+  .orb-4 {
+    width: 560px; height: 560px;
+    top: 40%; left: -120px;
+    background: radial-gradient(circle, #1e3a8a 0%, transparent 65%);
+    animation: drift4 30s ease-in-out infinite;
+    opacity: 0.5;
+  }
+
+  /* Cursor-following orb */
+  .orb-mouse {
+    position: fixed;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, rgba(139, 92, 246, 0.08) 35%, transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    will-change: transform;
+    mix-blend-mode: screen;
+  }
+
+  @keyframes drift1 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(120px, 80px) scale(1.08); }
+    66% { transform: translate(60px, 160px) scale(0.95); }
+  }
+  @keyframes drift2 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-100px, 100px) scale(0.92); }
+    66% { transform: translate(-150px, 40px) scale(1.1); }
+  }
+  @keyframes drift3 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-80px, -120px) scale(1.05); }
+  }
+  @keyframes drift4 {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(140px, -60px) scale(1.12); }
+  }
+
+  /* Subtle dot grid for texture */
+  .grid-overlay {
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+    z-index: 1;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
   /* Grain overlay */
   body::after {
     content: '';
     position: fixed; inset: 0;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
-    opacity: 0.025;
+    opacity: 0.03;
     pointer-events: none;
-    z-index: 200;
+    z-index: 150;
     mix-blend-mode: overlay;
-  }
-
-  /* Mouse spotlight - global radial gradient that follows cursor */
-  .spotlight {
-    position: fixed;
-    width: 700px;
-    height: 700px;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle at center,
-      rgba(41, 151, 255, 0.12) 0%,
-      rgba(41, 151, 255, 0.04) 30%,
-      transparent 70%
-    );
-    pointer-events: none;
-    z-index: 1;
-    transform: translate(-50%, -50%);
-    transition: opacity 0.4s ease;
-    will-change: transform;
-  }
-
-  /* Three.js canvas */
-  #scene-canvas {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100vh;
-    z-index: 0;
-    pointer-events: none;
   }
 
   /* ───────── Loader ───────── */
@@ -116,13 +174,8 @@
     justify-content: center;
     transition: opacity 0.9s var(--ease), visibility 0.9s var(--ease);
   }
-  .loader.hidden {
-    opacity: 0;
-    visibility: hidden;
-  }
-  .loader-content {
-    text-align: center;
-  }
+  .loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-content { text-align: center; }
   .loader-mark {
     font-family: var(--font-display);
     font-weight: 200;
@@ -135,8 +188,7 @@
   }
   .loader-mark span { color: var(--accent); }
   .loader-bar {
-    width: 120px;
-    height: 1px;
+    width: 120px; height: 1px;
     background: var(--border);
     margin: 0 auto;
     position: relative;
@@ -148,7 +200,7 @@
     inset: 0;
     background: var(--text);
     transform: translateX(-100%);
-    animation: loaderBar 1.6s 0.2s var(--ease-smooth) forwards;
+    animation: loaderBar 1.4s 0.2s var(--ease-smooth) forwards;
   }
   @keyframes loaderFade { to { opacity: 1; } }
   @keyframes loaderBar { to { transform: translateX(0); } }
@@ -162,13 +214,14 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    transition: background 0.4s var(--ease), backdrop-filter 0.4s var(--ease), padding 0.4s var(--ease);
+    transition: background 0.4s var(--ease), backdrop-filter 0.4s var(--ease), padding 0.4s var(--ease), border-color 0.4s var(--ease);
+    border-bottom: 1px solid transparent;
   }
   nav.scrolled {
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(5, 5, 7, 0.7);
     backdrop-filter: saturate(180%) blur(24px);
     -webkit-backdrop-filter: saturate(180%) blur(24px);
-    border-bottom: 1px solid var(--border);
+    border-bottom-color: var(--border);
     padding: 1rem 2.5rem;
   }
   .logo {
@@ -180,13 +233,13 @@
     text-decoration: none;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.55rem;
   }
   .logo-dot {
-    width: 6px; height: 6px;
+    width: 7px; height: 7px;
     background: var(--accent);
     border-radius: 50%;
-    box-shadow: 0 0 12px var(--accent);
+    box-shadow: 0 0 14px var(--accent);
   }
   .nav-links {
     display: flex;
@@ -206,7 +259,7 @@
     font-size: 0.875rem;
     font-weight: 500;
     color: var(--text);
-    background: transparent;
+    background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--border-bright);
     padding: 0.55rem 1.15rem;
     border-radius: 100px;
@@ -215,6 +268,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
+    backdrop-filter: blur(10px);
   }
   .nav-cta:hover {
     background: var(--text);
@@ -230,12 +284,7 @@
     position: relative;
     z-index: 2;
   }
-
-  section {
-    padding: 10rem 0;
-    position: relative;
-    z-index: 2;
-  }
+  section { padding: 10rem 0; position: relative; z-index: 2; }
 
   /* ───────── Hero ───────── */
   .hero {
@@ -247,11 +296,7 @@
     position: relative;
     z-index: 2;
   }
-  .hero-inner {
-    max-width: 1400px;
-    margin: 0 auto;
-    width: 100%;
-  }
+  .hero-inner { max-width: 1400px; margin: 0 auto; width: 100%; }
 
   .hero-overline {
     font-family: var(--font-mono);
@@ -265,7 +310,7 @@
     gap: 0.75rem;
     opacity: 0;
     transform: translateY(20px);
-    animation: heroReveal 1s 1.1s var(--ease) forwards;
+    animation: heroReveal 1s 1.0s var(--ease) forwards;
   }
   .hero-overline::before {
     content: '';
@@ -277,23 +322,21 @@
     font-family: var(--font-display);
     font-weight: 200;
     font-size: clamp(3.5rem, 11.5vw, 11rem);
-    line-height: 0.9;
+    line-height: 0.92;
     letter-spacing: -0.045em;
     margin-bottom: 2rem;
+    max-width: 1100px;
   }
-  .hero h1 .line {
-    display: block;
-    overflow: hidden;
-  }
+  .hero h1 .line { display: block; overflow: hidden; }
   .hero h1 .line-inner {
     display: inline-block;
     transform: translateY(110%);
     opacity: 0;
     animation: heroLineReveal 1.2s var(--ease) forwards;
   }
-  .hero h1 .line:nth-child(1) .line-inner { animation-delay: 1.25s; }
+  .hero h1 .line:nth-child(1) .line-inner { animation-delay: 1.15s; }
   .hero h1 .line:nth-child(2) .line-inner {
-    animation-delay: 1.4s;
+    animation-delay: 1.3s;
     font-weight: 300;
     background: linear-gradient(135deg, var(--text) 0%, var(--text-dim) 100%);
     -webkit-background-clip: text;
@@ -310,7 +353,7 @@
     font-weight: 400;
     opacity: 0;
     transform: translateY(20px);
-    animation: heroReveal 1s 1.7s var(--ease) forwards;
+    animation: heroReveal 1s 1.6s var(--ease) forwards;
   }
 
   .hero-cta {
@@ -319,7 +362,7 @@
     flex-wrap: wrap;
     opacity: 0;
     transform: translateY(20px);
-    animation: heroReveal 1s 1.9s var(--ease) forwards;
+    animation: heroReveal 1s 1.8s var(--ease) forwards;
   }
 
   .btn {
@@ -332,9 +375,8 @@
     font-weight: 500;
     text-decoration: none;
     border-radius: 100px;
-    transition: all 0.4s var(--ease);
+    transition: background 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
     position: relative;
-    overflow: hidden;
     cursor: pointer;
     border: 1px solid transparent;
     will-change: transform;
@@ -342,61 +384,56 @@
   .btn-primary {
     background: var(--text);
     color: var(--bg);
+    box-shadow: 0 8px 30px -8px rgba(255, 255, 255, 0.25);
   }
   .btn-primary:hover {
     background: var(--accent);
     color: var(--text);
+    box-shadow: 0 12px 40px -8px rgba(59, 130, 246, 0.55);
   }
   .btn-secondary {
-    background: transparent;
+    background: rgba(255, 255, 255, 0.04);
     color: var(--text);
     border-color: var(--border-bright);
+    backdrop-filter: blur(10px);
   }
   .btn-secondary:hover {
     border-color: var(--text);
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255, 255, 255, 0.08);
   }
   .btn svg {
     width: 16px; height: 16px;
     transition: transform 0.3s var(--ease);
   }
-  .btn:hover svg { transform: translateY(2px); }
+  .btn-primary:hover svg { transform: translateY(2px); }
   .btn-secondary:hover svg { transform: translate(3px, -3px); }
 
   .hero-meta {
-    position: absolute;
-    bottom: 3rem;
-    left: 2.5rem;
-    right: 2.5rem;
+    margin-top: 4rem;
     display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
+    gap: 3.5rem;
+    flex-wrap: wrap;
     font-family: var(--font-mono);
     font-size: 0.72rem;
     color: var(--text-faint);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     opacity: 0;
-    animation: heroReveal 1s 2.1s var(--ease) forwards;
-    pointer-events: none;
+    animation: heroReveal 1s 2.0s var(--ease) forwards;
   }
   .hero-meta-item strong {
     display: block;
     color: var(--text);
     font-family: var(--font-display);
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     font-weight: 500;
-    margin-top: 0.4rem;
+    margin-top: 0.45rem;
     text-transform: none;
     letter-spacing: -0.01em;
   }
 
-  @keyframes heroReveal {
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes heroLineReveal {
-    to { opacity: 1; transform: translateY(0); }
-  }
+  @keyframes heroReveal { to { opacity: 1; transform: translateY(0); } }
+  @keyframes heroLineReveal { to { opacity: 1; transform: translateY(0); } }
 
   /* ───────── Section headers ───────── */
   .section-label {
@@ -449,9 +486,7 @@
     font-weight: 300;
     line-height: 1.55;
   }
-  .about-text p:last-of-type {
-    color: var(--text-dim);
-  }
+  .about-text p:last-of-type { color: var(--text-dim); }
 
   .stats {
     display: grid;
@@ -466,7 +501,6 @@
     font-weight: 200;
     line-height: 1;
     letter-spacing: -0.03em;
-    color: var(--text);
     background: linear-gradient(135deg, var(--text) 0%, var(--text-dim) 100%);
     -webkit-background-clip: text;
     background-clip: text;
@@ -482,9 +516,7 @@
   }
 
   /* ───────── Experience ───────── */
-  .experience-list {
-    border-top: 1px solid var(--border);
-  }
+  .experience-list { border-top: 1px solid var(--border); }
   .exp-item {
     display: grid;
     grid-template-columns: 180px 1.4fr 2fr;
@@ -498,14 +530,12 @@
     content: '';
     position: absolute;
     left: 0; right: 0; top: 0; bottom: 0;
-    background: linear-gradient(90deg, rgba(41,151,255,0.04), transparent 30%);
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0.05), transparent 30%);
     opacity: 0;
     transition: opacity 0.5s var(--ease);
     pointer-events: none;
   }
-  .exp-item:hover {
-    padding-left: 1.5rem;
-  }
+  .exp-item:hover { padding-left: 1.5rem; }
   .exp-item:hover::before { opacity: 1; }
   .exp-item:hover .exp-role { color: var(--accent); }
 
@@ -550,16 +580,18 @@
     color: var(--text-dim);
     padding: 0.35rem 0.75rem;
     border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.02);
     border-radius: 100px;
     letter-spacing: 0.02em;
     transition: all 0.3s var(--ease);
+    backdrop-filter: blur(10px);
   }
   .exp-item:hover .tag {
     border-color: var(--border-bright);
     color: var(--text);
   }
 
-  /* ───────── Projects (tilt cards) ───────── */
+  /* ───────── Projects ───────── */
   .projects-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -567,7 +599,7 @@
     perspective: 1500px;
   }
   .project {
-    background: var(--bg-elevated);
+    background: rgba(17, 17, 20, 0.6);
     border: 1px solid var(--border);
     padding: 2.5rem;
     border-radius: 24px;
@@ -577,14 +609,16 @@
     cursor: default;
     transform-style: preserve-3d;
     will-change: transform;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
   }
   .project::before {
     content: '';
     position: absolute;
     inset: 0;
     background: radial-gradient(
-      var(--mx, 50%) var(--my, 50%),
-      rgba(41, 151, 255, 0.12),
+      circle at var(--mx, 50%) var(--my, 50%),
+      rgba(59, 130, 246, 0.15),
       transparent 50%
     );
     opacity: 0;
@@ -593,10 +627,10 @@
     border-radius: 24px;
   }
   .project:hover {
-    background: var(--bg-card);
+    background: rgba(22, 22, 25, 0.75);
     border-color: var(--border-bright);
-    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6),
-                0 0 0 1px rgba(41, 151, 255, 0.15);
+    box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7),
+                0 0 0 1px rgba(59, 130, 246, 0.18);
   }
   .project:hover::before { opacity: 1; }
 
@@ -617,12 +651,9 @@
     align-items: center;
     justify-content: center;
     transform: translateZ(30px);
-    box-shadow: 0 8px 30px -8px rgba(41, 151, 255, 0.6);
+    box-shadow: 0 8px 30px -8px rgba(59, 130, 246, 0.6);
   }
-  .project-icon svg {
-    width: 22px; height: 22px;
-    color: var(--bg);
-  }
+  .project-icon svg { width: 22px; height: 22px; color: var(--bg); }
   .project-title {
     font-family: var(--font-display);
     font-size: 1.5rem;
@@ -637,7 +668,6 @@
     font-size: 0.95rem;
     line-height: 1.65;
     margin-bottom: 1.75rem;
-    font-weight: 400;
     transform: translateZ(15px);
   }
   .project-stack {
@@ -666,21 +696,23 @@
     gap: 1.5rem;
   }
   .skill-group {
-    background: var(--bg-soft);
+    background: rgba(10, 10, 13, 0.5);
     border: 1px solid var(--border);
     border-radius: 24px;
     padding: 2.5rem;
     transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
     position: relative;
     overflow: hidden;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
   }
   .skill-group::before {
     content: '';
     position: absolute;
     inset: 0;
     background: radial-gradient(
-      var(--mx, 50%) var(--my, 50%),
-      rgba(41, 151, 255, 0.07),
+      circle at var(--mx, 50%) var(--my, 50%),
+      rgba(59, 130, 246, 0.08),
       transparent 50%
     );
     opacity: 0;
@@ -689,7 +721,7 @@
   }
   .skill-group:hover {
     border-color: var(--border-bright);
-    background: var(--bg-elevated);
+    background: rgba(17, 17, 20, 0.6);
   }
   .skill-group:hover::before { opacity: 1; }
 
@@ -713,11 +745,7 @@
     border-radius: 50%;
     box-shadow: 0 0 10px var(--accent);
   }
-  .skill-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .skill-list span {
     font-size: 0.85rem;
     font-weight: 500;
@@ -732,15 +760,12 @@
   .skill-list span:hover {
     color: var(--text);
     border-color: var(--accent);
-    background: rgba(41, 151, 255, 0.08);
+    background: rgba(59, 130, 246, 0.1);
     transform: translateY(-2px);
   }
 
   /* ───────── Contact ───────── */
-  .contact {
-    text-align: center;
-    padding: 12rem 0 8rem;
-  }
+  .contact { text-align: center; padding: 12rem 0 8rem; }
   .contact-heading {
     font-family: var(--font-display);
     font-weight: 200;
@@ -762,7 +787,6 @@
     font-size: 1.15rem;
     max-width: 540px;
     margin: 0 auto 3.5rem;
-    font-weight: 400;
     line-height: 1.55;
   }
   .contact-email {
@@ -778,10 +802,7 @@
     transition: all 0.4s var(--ease);
     letter-spacing: -0.02em;
   }
-  .contact-email:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-  }
+  .contact-email:hover { color: var(--accent); border-color: var(--accent); }
   .contact-cta {
     display: flex;
     justify-content: center;
@@ -801,22 +822,18 @@
   .contact-links a {
     color: var(--text-faint);
     text-decoration: none;
-    position: relative;
     transition: color 0.3s var(--ease);
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
   }
-  .contact-links a::after {
-    content: '↗';
-    transition: transform 0.3s var(--ease);
-  }
+  .contact-links a::after { content: '↗'; transition: transform 0.3s var(--ease); }
   .contact-links a:hover { color: var(--text); }
   .contact-links a:hover::after { transform: translate(3px, -3px); }
 
   footer {
     border-top: 1px solid var(--border);
-    padding: 2.5rem 2.5rem;
+    padding: 2.5rem;
     text-align: center;
     font-family: var(--font-mono);
     font-size: 0.72rem;
@@ -827,16 +844,13 @@
     text-transform: uppercase;
   }
 
-  /* ───────── Reveal animations ───────── */
+  /* ───────── Reveal ───────── */
   .reveal {
     opacity: 0;
     transform: translateY(50px);
     transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
   }
-  .reveal.in-view {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
 
   /* ───────── Custom cursor ───────── */
   .cursor-dot {
@@ -853,7 +867,7 @@
   .cursor-ring {
     position: fixed;
     width: 36px; height: 36px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 50%;
     pointer-events: none;
     z-index: 9998;
@@ -861,17 +875,15 @@
     transition: width 0.3s var(--ease),
                 height 0.3s var(--ease),
                 border-color 0.3s var(--ease),
-                opacity 0.3s var(--ease),
                 background 0.3s var(--ease);
     will-change: transform;
   }
   .cursor-ring.is-hover {
     width: 56px; height: 56px;
     border-color: var(--accent);
-    background: rgba(41, 151, 255, 0.08);
+    background: rgba(59, 130, 246, 0.08);
   }
-  body.cursor-active { cursor: none; }
-  body.cursor-active a, body.cursor-active button, body.cursor-active .project, body.cursor-active .skill-group { cursor: none; }
+  body.cursor-active, body.cursor-active * { cursor: none !important; }
 
   /* ───────── Responsive ───────── */
   @media (max-width: 1024px) {
@@ -879,21 +891,24 @@
   }
   @media (max-width: 768px) {
     nav { padding: 1rem 1.25rem; }
+    nav.scrolled { padding: 0.85rem 1.25rem; }
     .nav-links { display: none; }
     .container, .hero { padding-left: 1.25rem; padding-right: 1.25rem; }
-    .hero { padding-top: 6rem; padding-bottom: 4rem; }
+    .hero { padding-top: 6rem; padding-bottom: 4rem; min-height: auto; }
     section { padding: 5rem 0; }
     .about-grid { grid-template-columns: 1fr; gap: 3rem; }
     .exp-item { grid-template-columns: 1fr; gap: 0.75rem; padding: 2rem 0; }
     .exp-item:hover { padding-left: 0; }
     .projects-grid { grid-template-columns: 1fr; }
     .skills-grid { grid-template-columns: 1fr; }
-    .hero-meta { position: static; margin-top: 3rem; flex-direction: column; gap: 1.25rem; align-items: flex-start; }
+    .hero-meta { gap: 1.75rem; }
     .hero-cta { width: 100%; }
     .btn { flex: 1; justify-content: center; min-width: 0; }
     .contact-links { flex-direction: column; gap: 1.25rem; }
-    .spotlight { display: none; }
-    body.cursor-active { cursor: auto; }
+    .orb { filter: blur(80px); }
+    .orb-1, .orb-2, .orb-3, .orb-4 { width: 420px; height: 420px; }
+    .orb-mouse { display: none; }
+    body.cursor-active, body.cursor-active * { cursor: auto !important; }
     .cursor-dot, .cursor-ring { display: none; }
   }
 </style>
@@ -908,11 +923,15 @@
   </div>
 </div>
 
-<!-- Mouse spotlight -->
-<div class="spotlight" id="spotlight"></div>
-
-<!-- Three.js canvas -->
-<canvas id="scene-canvas"></canvas>
+<!-- Gradient background -->
+<div class="gradient-bg">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+</div>
+<div class="grid-overlay"></div>
+<div class="orb-mouse" id="orb-mouse"></div>
 
 <!-- Custom cursor -->
 <div class="cursor-dot" id="cursor-dot"></div>
@@ -965,11 +984,11 @@
         </svg>
       </a>
     </div>
-  </div>
-  <div class="hero-meta">
-    <div class="hero-meta-item">Currently<strong>Marriott International</strong></div>
-    <div class="hero-meta-item">Experience<strong>5+ Years</strong></div>
-    <div class="hero-meta-item">Focus<strong>Java · Data · AI</strong></div>
+    <div class="hero-meta">
+      <div class="hero-meta-item">Currently<strong>Marriott International</strong></div>
+      <div class="hero-meta-item">Experience<strong>5+ Years</strong></div>
+      <div class="hero-meta-item">Focus<strong>Java · Data · AI</strong></div>
+    </div>
   </div>
 </section>
 
@@ -1023,9 +1042,7 @@
 <section id="work">
   <div class="container">
     <div class="section-label reveal">Experience</div>
-    <h2 class="section-title reveal">
-      Where I've <em>worked</em>.
-    </h2>
+    <h2 class="section-title reveal">Where I've <em>worked</em>.</h2>
 
     <div class="experience-list">
       <div class="exp-item reveal">
@@ -1102,9 +1119,7 @@
 <section id="projects">
   <div class="container">
     <div class="section-label reveal">Selected Work</div>
-    <h2 class="section-title reveal">
-      Things I've built <em>for myself</em>.
-    </h2>
+    <h2 class="section-title reveal">Things I've built <em>for myself</em>.</h2>
 
     <div class="projects-grid">
       <div class="project reveal" data-tilt>
@@ -1174,9 +1189,7 @@
 <section id="skills">
   <div class="container">
     <div class="section-label reveal">Toolkit</div>
-    <h2 class="section-title reveal">
-      What I <em>work with</em>.
-    </h2>
+    <h2 class="section-title reveal">What I <em>work with</em>.</h2>
 
     <div class="skills-grid">
       <div class="skill-group reveal" data-spotlight>
@@ -1239,9 +1252,7 @@
 <section class="contact" id="contact">
   <div class="container">
     <div class="section-label reveal" style="justify-content: center;">Get in touch</div>
-    <h2 class="contact-heading reveal">
-      Let's build something <em>interesting</em>.
-    </h2>
+    <h2 class="contact-heading reveal">Let's build something <em>interesting</em>.</h2>
     <p class="contact-sub reveal">
       Open to Java backend, data engineering, and applied AI roles.
       Always happy to talk shop.
@@ -1272,209 +1283,15 @@
 <script>
 'use strict';
 
-/* ═══════════════════════════════════════════
-   Three.js Scene
-   ═══════════════════════════════════════════ */
-(function initScene() {
-  const canvas = document.getElementById('scene-canvas');
-  if (!canvas || !window.THREE) return;
-
-  const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x000000, 0.04);
-
-  const camera = new THREE.PerspectiveCamera(
-    50, window.innerWidth / window.innerHeight, 0.1, 100
-  );
-  camera.position.set(0, 0, 8);
-
-  const renderer = new THREE.WebGLRenderer({
-    canvas, alpha: true, antialias: true,
-    powerPreference: 'high-performance'
-  });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
-
-  /* ─── Central object: metallic icosahedron + glowing edges ─── */
-  const group = new THREE.Group();
-
-  // Solid inner sphere (dark metallic)
-  const solidGeo = new THREE.IcosahedronGeometry(1.6, 1);
-  const solidMat = new THREE.MeshStandardMaterial({
-    color: 0x0a0a0c,
-    metalness: 0.95,
-    roughness: 0.25,
-    flatShading: true,
-  });
-  const solid = new THREE.Mesh(solidGeo, solidMat);
-  group.add(solid);
-
-  // Glowing edges
-  const edgesGeo = new THREE.EdgesGeometry(solidGeo);
-  const edgesMat = new THREE.LineBasicMaterial({
-    color: 0x2997ff,
-    transparent: true,
-    opacity: 0.85,
-  });
-  const edges = new THREE.LineSegments(edgesGeo, edgesMat);
-  group.add(edges);
-
-  // Outer wireframe (larger, slower)
-  const outerGeo = new THREE.IcosahedronGeometry(2.4, 1);
-  const outerMat = new THREE.MeshBasicMaterial({
-    color: 0x2997ff,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.12,
-  });
-  const outer = new THREE.Mesh(outerGeo, outerMat);
-  group.add(outer);
-
-  // Position the whole group slightly right (Apple-style asymmetric)
-  group.position.x = 3.5;
-  group.position.y = 0.3;
-  scene.add(group);
-
-  /* ─── Smaller satellite torus knot ─── */
-  const knotGeo = new THREE.TorusKnotGeometry(0.5, 0.08, 100, 16);
-  const knotMat = new THREE.MeshStandardMaterial({
-    color: 0x06b6d4,
-    metalness: 0.7,
-    roughness: 0.3,
-    emissive: 0x06b6d4,
-    emissiveIntensity: 0.3,
-  });
-  const knot = new THREE.Mesh(knotGeo, knotMat);
-  knot.position.set(-4, 1.5, -2);
-  scene.add(knot);
-
-  /* ─── Lighting (premium 3-point) ─── */
-  const ambient = new THREE.AmbientLight(0xffffff, 0.18);
-  scene.add(ambient);
-
-  const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
-  keyLight.position.set(5, 6, 8);
-  scene.add(keyLight);
-
-  const fillLight = new THREE.PointLight(0x2997ff, 3, 18);
-  fillLight.position.set(-4, 2, 4);
-  scene.add(fillLight);
-
-  const rimLight = new THREE.PointLight(0xffd60a, 1.8, 18);
-  rimLight.position.set(4, -3, -2);
-  scene.add(rimLight);
-
-  /* ─── Particles ─── */
-  const PARTICLE_COUNT = 1800;
-  const pGeo = new THREE.BufferGeometry();
-  const pos = new Float32Array(PARTICLE_COUNT * 3);
-  const speeds = new Float32Array(PARTICLE_COUNT);
-  for (let i = 0; i < PARTICLE_COUNT; i++) {
-    pos[i * 3]     = (Math.random() - 0.5) * 35;
-    pos[i * 3 + 1] = (Math.random() - 0.5) * 22;
-    pos[i * 3 + 2] = (Math.random() - 0.5) * 28;
-    speeds[i] = 0.0006 + Math.random() * 0.0018;
-  }
-  pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const pMat = new THREE.PointsMaterial({
-    color: 0xf5f5f7,
-    size: 0.015,
-    transparent: true,
-    opacity: 0.55,
-    sizeAttenuation: true,
-  });
-  const particles = new THREE.Points(pGeo, pMat);
-  scene.add(particles);
-
-  /* ─── Mouse state (smoothed) ─── */
-  const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
-  window.addEventListener('mousemove', (e) => {
-    mouse.tx = (e.clientX / window.innerWidth) * 2 - 1;
-    mouse.ty = -((e.clientY / window.innerHeight) * 2 - 1);
-  });
-
-  /* ─── Scroll progress ─── */
-  let scrollProg = 0;
-  function updateScroll() {
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    scrollProg = h > 0 ? Math.min(window.scrollY / h, 1) : 0;
-  }
-  window.addEventListener('scroll', updateScroll, { passive: true });
-
-  /* ─── Animate loop ─── */
-  const clock = new THREE.Clock();
-  function animate() {
-    const t = clock.getElapsedTime();
-
-    // Smooth mouse
-    mouse.x += (mouse.tx - mouse.x) * 0.045;
-    mouse.y += (mouse.ty - mouse.y) * 0.045;
-
-    // Central group: mouse drives rotation, scroll adds spin
-    group.rotation.x = mouse.y * 0.6 + Math.sin(t * 0.3) * 0.15 + scrollProg * 1.2;
-    group.rotation.y = mouse.x * 0.8 + t * 0.18 + scrollProg * Math.PI;
-    group.position.x = 3.5 + Math.sin(t * 0.4) * 0.15 - scrollProg * 2;
-    group.position.y = 0.3 + Math.sin(t * 0.5) * 0.2 - scrollProg * 1.5;
-
-    // Outer wireframe rotates the other way
-    outer.rotation.x = -t * 0.1;
-    outer.rotation.y = -t * 0.15;
-
-    // Torus knot
-    knot.rotation.x = t * 0.4 + mouse.y * 0.3;
-    knot.rotation.y = t * 0.5 + mouse.x * 0.4;
-    knot.position.x = -4 + Math.sin(t * 0.3) * 0.3 + scrollProg * 3;
-    knot.position.y = 1.5 + Math.cos(t * 0.4) * 0.2;
-
-    // Lights follow mouse for shifting highlights
-    fillLight.position.x = -4 + mouse.x * 3;
-    fillLight.position.y = 2 + mouse.y * 2;
-    rimLight.position.x = 4 - mouse.x * 2;
-    rimLight.position.y = -3 - mouse.y * 1.5;
-
-    // Particles drift upward
-    const positions = pGeo.attributes.position.array;
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      positions[i * 3 + 1] += speeds[i];
-      if (positions[i * 3 + 1] > 11) positions[i * 3 + 1] = -11;
-    }
-    pGeo.attributes.position.needsUpdate = true;
-    particles.rotation.y = t * 0.02 + mouse.x * 0.1;
-    particles.rotation.x = mouse.y * 0.08;
-
-    // Camera parallax + scroll dolly
-    camera.position.x = mouse.x * 0.5;
-    camera.position.y = mouse.y * 0.35 - scrollProg * 1.5;
-    camera.position.z = 8 + scrollProg * 2;
-    camera.lookAt(0, 0, 0);
-
-    renderer.render(scene, camera);
-    requestAnimationFrame(animate);
-  }
-  animate();
-
-  /* ─── Resize ─── */
-  window.addEventListener('resize', () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-  });
-})();
-
-/* ═══════════════════════════════════════════
-   Loader fade-out
-   ═══════════════════════════════════════════ */
+/* Loader fade-out */
 window.addEventListener('load', () => {
   setTimeout(() => {
     const loader = document.getElementById('loader');
     if (loader) loader.classList.add('hidden');
-  }, 1600);
+  }, 1500);
 });
 
-/* ═══════════════════════════════════════════
-   Nav scroll state
-   ═══════════════════════════════════════════ */
+/* Nav scroll state */
 (function initNavScroll() {
   const nav = document.getElementById('nav');
   if (!nav) return;
@@ -1486,9 +1303,7 @@ window.addEventListener('load', () => {
   onScroll();
 })();
 
-/* ═══════════════════════════════════════════
-   Reveal-on-scroll
-   ═══════════════════════════════════════════ */
+/* Reveal-on-scroll */
 (function initReveal() {
   const els = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
@@ -1503,29 +1318,25 @@ window.addEventListener('load', () => {
   els.forEach(el => observer.observe(el));
 })();
 
-/* ═══════════════════════════════════════════
-   Mouse spotlight (global radial glow)
-   ═══════════════════════════════════════════ */
-(function initSpotlight() {
-  const spotlight = document.getElementById('spotlight');
-  if (!spotlight) return;
+/* Mouse-following gradient orb */
+(function initMouseOrb() {
+  const orb = document.getElementById('orb-mouse');
+  if (!orb || window.matchMedia('(pointer: coarse)').matches) return;
   let tx = window.innerWidth / 2, ty = window.innerHeight / 2;
   let x = tx, y = ty;
   window.addEventListener('mousemove', (e) => {
     tx = e.clientX; ty = e.clientY;
   });
   function loop() {
-    x += (tx - x) * 0.12;
-    y += (ty - y) * 0.12;
-    spotlight.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+    x += (tx - x) * 0.08;
+    y += (ty - y) * 0.08;
+    orb.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
     requestAnimationFrame(loop);
   }
   loop();
 })();
 
-/* ═══════════════════════════════════════════
-   Custom cursor (desktop only)
-   ═══════════════════════════════════════════ */
+/* Custom cursor */
 (function initCursor() {
   if (window.matchMedia('(pointer: coarse)').matches) return;
   const dot = document.getElementById('cursor-dot');
@@ -1553,9 +1364,7 @@ window.addEventListener('load', () => {
   });
 })();
 
-/* ═══════════════════════════════════════════
-   Magnetic buttons (pull toward cursor on hover)
-   ═══════════════════════════════════════════ */
+/* Magnetic buttons */
 (function initMagnetic() {
   if (window.matchMedia('(pointer: coarse)').matches) return;
   const buttons = document.querySelectorAll('[data-magnetic]');
@@ -1566,15 +1375,11 @@ window.addEventListener('load', () => {
       const y = e.clientY - rect.top - rect.height / 2;
       btn.style.transform = `translate(${x * 0.25}px, ${y * 0.35}px)`;
     });
-    btn.addEventListener('mouseleave', () => {
-      btn.style.transform = '';
-    });
+    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
   });
 })();
 
-/* ═══════════════════════════════════════════
-   3D Tilt on project cards
-   ═══════════════════════════════════════════ */
+/* 3D tilt on project cards */
 (function initTilt() {
   if (window.matchMedia('(pointer: coarse)').matches) return;
   const cards = document.querySelectorAll('[data-tilt]');
@@ -1589,15 +1394,11 @@ window.addEventListener('load', () => {
       card.style.setProperty('--mx', `${x * 100}%`);
       card.style.setProperty('--my', `${y * 100}%`);
     });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
   });
 })();
 
-/* ═══════════════════════════════════════════
-   Spotlight inside skill cards
-   ═══════════════════════════════════════════ */
+/* Spotlight on skill cards */
 (function initCardSpotlight() {
   if (window.matchMedia('(pointer: coarse)').matches) return;
   const els = document.querySelectorAll('[data-spotlight]');
